@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE garajea [
+    <!ELEMENT garajea (autoa+)>
+    <!ELEMENT autoa (marka, modeloa, Kilometroak, urtea)>
+    <!ATTLIST autoa IbilgailuMota CDATA #REQUIRED>
+    <!ELEMENT marka (#PCDATA)>
+    <!ELEMENT modeloa (#PCDATA)>
+    <!ELEMENT Kilometroak (#PCDATA)>
+    <!ELEMENT urtea (#PCDATA)>
+]>
+<garajea>
+    <autoa IbilgailuMota="1">
+        <marka>Seat</marka>
+        <modeloa>Leon</modeloa>
+        <Kilometroak>325000</Kilometroak>
+        <urtea>2003</urtea>
+    </autoa>
+    <autoa IbilgailuMota="1">
+        <marka>BMW</marka>
+        <modeloa>320d</modeloa>
+        <Kilometroak>154890</Kilometroak>
+        <urtea>2014</urtea>
+    </autoa>
+    <autoa IbilgailuMota="1">
+        <marka>Peugeot</marka>
+        <modeloa>206</modeloa>
+        <Kilometroak>278640</Kilometroak>
+        <urtea>2007</urtea>
+    </autoa>
+    <autoa IbilgailuMota="1">
+        <marka>Ferrari</marka>
+        <modeloa>458 Italia</modeloa>
+        <Kilometroak>35210</Kilometroak>
+        <urtea>2011</urtea>
+    </autoa>
+</garajea>

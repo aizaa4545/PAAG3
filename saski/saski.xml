@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE saski SYSTEM "saski.dtd">
+<saski>
+    <produktuak>
+        <produktua>
+            <izena></izena>
+            <kantitatea></kantitatea>
+            <prezioa></prezioa>
+        </produktua>
+    </produktuak>
+</saski>

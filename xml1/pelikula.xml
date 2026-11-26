@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<fitxa_teknikoak>
+    <pelikula>
+        <izenburua></izenburua>
+        <zuzendaritza>
+            <zuzendaria></zuzendaria>
+        </zuzendaritza>
+        <herrialdea></herrialdea>
+        <urtea></urtea>
+        <generoak>
+            <generoa></generoa>
+        </generoak>
+        <gidoiak>
+            <gidoia></gidoia>
+        </gidoiak>
+        <iraupena></iraupena>
+        <sinopsia></sinopsia>
+    </pelikula>
+</fitxa_teknikoak>

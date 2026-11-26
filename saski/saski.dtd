@@ -1,0 +1,6 @@
+<!ELEMENT saski (produktuak)>
+<!ELEMENT produktuak (produktua+)>
+<!ELEMENT produktua (izena,kantitatea,prezioa)>
+<!ELEMENT izena (#PCDATA)>
+<!ELEMENT kantitatea (#PCDATA)>
+<!ELEMENT prezioa (#PCDATA)>

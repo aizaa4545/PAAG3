@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Garaje de coches</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            margin: 0;
+            padding: 30px;
+        }
+        .contenedor {
+            max-width: 850px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+        h1, h2 { color: #26364a; }
+        .formulario {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        input, select, button {
+            padding: 10px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        button {
+            border: 0;
+            border-radius: 5px;
+            background: #1769aa;
+            color: white;
+            cursor: pointer;
+            margin: 8px 5px 8px 0;
+        }
+        button:hover { background: #104d80; }
+        .ancho { grid-column: 1 / -1; }
+        .coche {
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            padding: 12px;
+            margin: 10px 0;
+            background: #fafafa;
+        }
+        #estado { margin-top: 12px; color: #1769aa; }
+        @media (max-width: 600px) {
+            .formulario { grid-template-columns: 1fr; }
+            .ancho { grid-column: auto; }
+        }
+    </style>
+</head>
+<body>
+    <div class="contenedor">
+        <h1>Mi garaje</h1>
+
+        <h2>1. Abrir el archivo XML</h2>
+        <input type="file" id="archivoXML" accept=".xml">
+        <button type="button" onclick="cargarXML()">Cargar XML</button>
+
+        <h2>2. Coches guardados</h2>
+        <div id="listaCoches">Todavía no has cargado ningún XML.</div>
+
+        <h2>3. Añadir un coche</h2>
+        <form id="formulario" class="formulario">
+            <input id="marca" type="text" placeholder="Marca" required>
+            <input id="modelo" type="text" placeholder="Modelo" required>
+            <input id="kilometros" type="number" min="0" placeholder="Kilómetros" required>
+            <input id="urtea" type="number" min="1886" placeholder="Año" required>
+            <select id="tipo" required>
+                <option value="">Tipo de vehículo</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+            </select>
+            <button class="ancho" type="submit">Añadir coche</button>
+        </form>
+
+        <h2>4. Guardar el XML actualizado</h2>
+        <button type="button" onclick="descargarXML()">Descargar XML actualizado</button>
+        <p id="estado"></p>
+    </div>
+
+    <script>
+        let coches = [];
+        let nombreArchivo = "autoa.xml";
+
+        function cargarXML() {
+            const archivo = document.getElementById("archivoXML").files[0];
+
+            if (!archivo) {
+                alert("Selecciona primero un archivo XML.");
+                return;
+            }
+
+            nombreArchivo = archivo.name;
+            const lector = new FileReader();
+
+            lector.onload = function (evento) {
+                const parser = new DOMParser();
+                const xml = parser.parseFromString(evento.target.result, "text/xml");
+
+                if (xml.querySelector("parsererror") ||
+                    xml.documentElement.tagName !== "garajea") {
+                    alert("El archivo XML no tiene un formato válido.");
+                    return;
+                }
+
+                coches = [];
+                const elementos = xml.getElementsByTagName("autoa");
+
+                for (let i = 0; i < elementos.length; i++) {
+                    const coche = elementos[i];
+
+                    coches.push({
+                        tipo: coche.getAttribute("IbilgailuMota"),
+                        marca: coche.getElementsByTagName("marka")[0].textContent,
+                        modelo: coche.getElementsByTagName("modeloa")[0].textContent,
+                        kilometros: coche.getElementsByTagName("Kilometroak")[0].textContent,
+                        urtea: coche.getElementsByTagName("urtea")[0].textContent
+                    });
+                }
+
+                mostrarCoches();
+                document.getElementById("estado").textContent =
+                    "XML cargado correctamente. Coches: " + coches.length;
+            };
+
+            lector.readAsText(archivo);
+        }
+
+        function mostrarCoches() {
+            const lista = document.getElementById("listaCoches");
+            lista.innerHTML = "";
+
+            if (coches.length === 0) {
+                lista.textContent = "No hay coches guardados.";
+                return;
+            }
+
+            coches.forEach(function (coche, indice) {
+                const div = document.createElement("div");
+                div.className = "coche";
+
+                const titulo = document.createElement("strong");
+                titulo.textContent = (indice + 1) + ". " + coche.marca + " " + coche.modelo;
+
+                const datos = document.createElement("p");
+                datos.textContent = "Kilómetros: " + coche.kilometros +
+                    " | Año: " + coche.urtea +
+                    " | Tipo: " + coche.tipo;
+
+                div.appendChild(titulo);
+                div.appendChild(datos);
+                lista.appendChild(div);
+            });
+        }
+
+        document.getElementById("formulario").addEventListener("submit", function (evento) {
+            evento.preventDefault();
+
+            const coche = {
+                marca: document.getElementById("marca").value.trim(),
+                modelo: document.getElementById("modelo").value.trim(),
+                kilometros: document.getElementById("kilometros").value,
+                urtea: document.getElementById("urtea").value,
+                tipo: document.getElementById("tipo").value
+            };
+
+            if (!coche.marca || !coche.modelo || !coche.tipo) {
+                alert("Rellena todos los campos.");
+                return;
+            }
+
+            coches.push(coche);
+            mostrarCoches();
+            this.reset();
+
+            document.getElementById("estado").textContent =
+                "Coche añadido. Recuerda descargar el XML actualizado.";
+        });
+
+        function descargarXML() {
+            if (coches.length === 0) {
+                alert("No hay coches para guardar.");
+                return;
+            }
+
+            let contenido = '<?xml version="1.0" encoding="UTF-8"?>\n';
+            contenido += '<!DOCTYPE garajea [\n';
+            contenido += '    <!ELEMENT garajea (autoa+)>\n';
+            contenido += '    <!ELEMENT autoa (marka, modeloa, Kilometroak, urtea)>\n';
+            contenido += '    <!ATTLIST autoa IbilgailuMota CDATA #REQUIRED>\n';
+            contenido += '    <!ELEMENT marka (#PCDATA)>\n';
+            contenido += '    <!ELEMENT modeloa (#PCDATA)>\n';
+            contenido += '    <!ELEMENT Kilometroak (#PCDATA)>\n';
+            contenido += '    <!ELEMENT urtea (#PCDATA)>\n';
+            contenido += ']>\n';
+            contenido += '<garajea>\n';
+
+            coches.forEach(function (coche) {
+                contenido += '    <autoa IbilgailuMota="' + escapar(coche.tipo) + '">\n';
+                contenido += '        <marka>' + escapar(coche.marca) + '</marka>\n';
+                contenido += '        <modeloa>' + escapar(coche.modelo) + '</modeloa>\n';
+                contenido += '        <Kilometroak>' + escapar(coche.kilometros) + '</Kilometroak>\n';
+                contenido += '        <urtea>' + escapar(coche.urtea) + '</urtea>\n';
+                contenido += '    </autoa>\n';
+            });
+
+            contenido += '</garajea>';
+
+            const archivo = new Blob([contenido], { type: "application/xml;charset=utf-8" });
+            const url = URL.createObjectURL(archivo);
+            const enlace = document.createElement("a");
+            enlace.href = url;
+            enlace.download = nombreArchivo;
+            enlace.click();
+            URL.revokeObjectURL(url);
+
+            document.getElementById("estado").textContent =
+                "XML actualizado descargado. Puedes sustituir el archivo anterior por este.";
+        }
+
+        function escapar(texto) {
+            return String(texto)
+                .replaceAll("&", "&amp;")
+                .replaceAll("<", "&lt;")
+                .replaceAll(">", "&gt;")
+                .replaceAll('"', "&quot;")
+                .replaceAll("'", "&apos;");
+        }
+    </script>
+</body>
+</html>
