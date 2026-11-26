@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE saski SYSTEM "saski2.dtd">
+<saski>
+    <erosleak>
+        <eroslea>
+            <izena></izena>
+            <NAN></NAN>
+            <telefonoa></telefonoa>
+        </eroslea>
+    </erosleak>
+    <produktuak>
+        <produktua id="">
+            <izena></izena>
+            <deskribapena></deskribapena>
+            <kategoriak>
+                <kategoria></kategoria>
+            </kategoriak>
+            <kantitatea></kantitatea>
+            <prezioa></prezioa>
+            <osagaiak>
+                <osagaia></osagaia>
+            </osagaiak>
+            <ekoizlea>
+                <izena></izena>
+                <helbidea></helbidea>
+            </ekoizlea>
+        </produktua>
+    </produktuak>
+</saski>

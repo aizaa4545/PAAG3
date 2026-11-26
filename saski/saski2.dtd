@@ -1,0 +1,26 @@
+
+<!ELEMENT saski (erosleak, produktuak)>
+
+<!ELEMENT erosleak (eroslea)>
+<!ELEMENT eroslea (izena, NAN, telefonoa)>
+<!ELEMENT NAN (#PCDATA)>
+<!ELEMENT telefonoa (#PCDATA)>
+
+<!ELEMENT produktuak (produktua+)>
+<!ELEMENT produktua (izena, deskribapena, kategoriak, kantitatea, prezioa, osagaiak, ekoizlea)>
+<!ATTLIST produktua id CDATA #REQUIRED>
+
+<!ELEMENT izena (#PCDATA)>
+<!ELEMENT deskribapena (#PCDATA)>
+
+<!ELEMENT kategoriak (kategoria+)>
+<!ELEMENT kategoria (#PCDATA)>
+
+<!ELEMENT kantitatea (#PCDATA)>
+<!ELEMENT prezioa (#PCDATA)>
+
+<!ELEMENT osagaiak (osagaia+)>
+<!ELEMENT osagaia (#PCDATA)>
+
+<!ELEMENT ekoizlea (izena, helbidea)>
+<!ELEMENT helbidea (#PCDATA)>
